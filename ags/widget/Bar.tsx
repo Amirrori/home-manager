@@ -3,8 +3,9 @@ import { Astal, Gtk, Gdk } from "ags/gtk4"
 import { execAsync } from "ags/process"
 import { createPoll } from "ags/time"
 
+const time = createPoll("", 1000, "date")
+
 export default function Bar(gdkmonitor: Gdk.Monitor) {
-  const time = createPoll("", 1000, "date")
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
 
   return (
@@ -16,7 +17,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}
     >
     	<box>
-        click the button
+        {time}
         <MyButton />
       </box>
     </window>
@@ -24,9 +25,9 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
 }
 
 function MyButton() {
-  return (
+  return (  
     <button onClicked={(self) => console.log(self, "clicked")}>
-      <label label="Click me!" />
+      <label label={time} />
     </button>
   )
 }
