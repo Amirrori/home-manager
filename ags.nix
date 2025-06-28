@@ -4,7 +4,7 @@
   imports = [ inputs.ags.homeManagerModules.default ];
 
 
-
+  # Enable ags
   programs.ags = {
     enable = true;
 

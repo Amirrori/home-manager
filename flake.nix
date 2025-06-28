@@ -5,12 +5,12 @@
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    
+    # add home manager, astal and ags to our inputs and specify their urls.
     home-manager = {
       url = "github:nix-community/home-manager/release-25.05/";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-       astal = {
+    astal = {
       url = "github:aylur/astal";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -41,7 +41,7 @@
         extraSpecialArgs = { inherit inputs; };
 				
         # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
+        # the path to your home.nix
         modules = [ 
         ({ config, pkgs,... }: { nixpkgs.overlays = [ overlay-unstable ]; })
         ./home.nix 
