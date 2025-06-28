@@ -15,8 +15,18 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       gdkmonitor={gdkmonitor}
       application={app}
     >
-    	<box>Content of the widget</box>
+    	<box>
+        click the button
+        <MyButton />
+      </box>
     </window>
   )
 }
 
+function MyButton() {
+  return (
+    <button onClicked={(self) => console.log(self, "clicked")}>
+      <label label="Click me!" />
+    </button>
+  )
+}
