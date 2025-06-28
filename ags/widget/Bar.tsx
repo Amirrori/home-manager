@@ -26,8 +26,8 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
 
 function MyButton() {
   return (  
-    <button onClicked={(self) => console.log(self, "clicked")}>
-      <label label={time} />
+    <button onClicked={(self) => console.log(self, {time})}>
+      <label label="Button" />
     </button>
   )
 }
