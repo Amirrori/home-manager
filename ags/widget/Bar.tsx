@@ -9,6 +9,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
   const bluetooth = Bluetooth.get_default()
   const bluetoothStatus = bluetooth.get_is_powered()
+  var bluetoothText
   if (bluetoothStatus) {
     let bluetoothText = "on"
   }
