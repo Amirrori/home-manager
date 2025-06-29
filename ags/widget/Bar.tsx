@@ -8,10 +8,13 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
   const time = createPoll("", 1000, "date")
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
   const bluetooth = Bluetooth.get_default()
-  for (const device of bluetooth.get_devices()) {
-    print(device.name)
+  const bluetoothStatus = bluetooth.get_is_powered()
+  if (bluetoothStatus) {
+    let bluetoothText = "on"
   }
-  
+  else {
+    let bluetoothText = "off"
+  }
   return (
     <window
       visible
@@ -31,7 +34,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
           </popover>
         </menubutton>
         <menubutton $type="end" hexpand halign={Gtk.Align.CENTER}>
-          <label label="Bluetooth"></label>
+          <label label={bluetoothText}></label>
         </menubutton>
       </centerbox>
     </window>
