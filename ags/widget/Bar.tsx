@@ -2,13 +2,15 @@ import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
 import { execAsync } from "ags/process"
 import { createPoll } from "ags/time"
-import Bluetooth from "gi://AstalBluetooth"
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const time = createPoll("", 1000, "date")
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
-  const bluetooth = Bluetooth.get_default()
-
+  const bluetooth = await Service.import('bluetooth')
+  const indicator = Widget.Icon({
+    icon: bluetooth.bind('enabled').as(on =>
+        `bluetooth-${on ? 'active' : 'disabled'}-symbolic`),
+})
   return (
     <window
       visible
@@ -28,7 +30,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
           </popover>
         </menubutton>
         <menubutton $type="end" hexpand halign={Gtk.Align.CENTER}>
-          <label label={bluetooth}/>
+          <label label={indicator}/>
         </menubutton>
       </centerbox>
     </window>
