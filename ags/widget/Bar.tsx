@@ -7,6 +7,7 @@ import Bluetooth from "gi://AstalBluetooth"
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const time = createPoll("", 1000, "date")
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
+  const bluetooth = Bluetooth.get_default()
 
   return (
     <window
@@ -27,7 +28,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
           </popover>
         </menubutton>
         <menubutton $type="end" hexpand halign={Gtk.Align.CENTER}>
-          <label label="Bluetooth"></label>
+          <label label={bluetooth}></label>
         </menubutton>
       </centerbox>
     </window>
