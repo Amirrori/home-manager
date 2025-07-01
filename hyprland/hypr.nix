@@ -50,8 +50,8 @@ env = [
 
 
 monitor = [
-"eDP-1, 1920x1080@60, auto,1, vrr, 2"
-"HDMI-A-2,2560x1440@144,auto,auto,mirror,eDP-1"
+"eDP-1,1920x1080@60,0x0,1"
+"HDMI-A-2,2560x1440@59.95,1920x0,1"
 ];
 exec-once = [
 "waybar"
