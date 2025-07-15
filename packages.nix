@@ -34,5 +34,10 @@
       pkgs.slurp
       pkgs.xdg-user-dirs
       pkgs.wl-clipboard
+      pkgs.vscode
+      pkgs.kdePackages.okular
+      pkgs.mullvad-vpn
+      pkgs.tutanota-desktop
   ];
+nixpkgs.config.allowUnfree = true;
 }
