@@ -16,11 +16,11 @@ programs.mpv = {
 
 
 
-  config = {
-hwdec="auto-safe";
-vo="gpu";
-profile="gpu-hq";
-gpu-context = "wayland";
+config = {
+	hwdec="auto-safe";
+	vo="gpu";
+	profile="gpu-hq";
+	gpu-context = "wayland";
   };
 };
 
@@ -46,12 +46,13 @@ env = [
 "LIBVA_DRIVER_NAME,nvidia"
 "__GLX_VENDOR_LIBRARY_NAME,nvidia"
 "AQ_NO_MODIFIERS, 1"
+"AQ_DRM_DEVICES, /dev/dri/card1"
 ];
 
 
 monitor = [
-"eDP-1, 1920x1080@60, auto,1, vrr, 2"
-"HDMI-A-2,2560x1440@144,auto,auto,mirror,eDP-1"
+"eDP-1,1920x1080@60,0x0,1"
+"HDMI-A-2,2560x1440@60,1920x0,1"
 ];
 exec-once = [
 "waybar"
@@ -228,6 +229,9 @@ bind = [
      
     windowrule = [
       "float, class:com.saivert.pwvucontrol"
+    ];
+    windowrulev2 = [
+	"fullscreen,class:^steam_app\d+$"
     ];
 
 };
