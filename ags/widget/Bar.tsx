@@ -1,21 +1,12 @@
+// @ts-nocheck
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk } from "ags/gtk4"
-import { execAsync } from "ags/process"
 import { createPoll } from "ags/time"
-import Bluetooth from "gi://AstalBluetooth"
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
-  const time = createPoll("", 1000, "date")
+  const date = createPoll("", 60000, "date '+%d-%m-%Y'")
+  const time = createPoll("", 1000, "date '+%H:%M:%S'") 
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
-  const bluetooth = Bluetooth.get_default()
-  const bluetoothStatus = bluetooth.get_is_powered()
-  var bluetoothText
-  if (bluetoothStatus) {
-    let bluetoothText = "on"
-  }
-  else {
-    let bluetoothText = "off"
-  }
   return (
     <window
       visible
@@ -27,16 +18,17 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}
     >
       <centerbox cssName="centerbox">
-        <box $type="center" />
-        <menubutton $type="center" hexpand halign={Gtk.Align.CENTER}>
+        <box halign={Gtk.Align.END} $type="end">
+        <menubutton>
           <label label={time} />
+        </menubutton>
+        <menubutton>
+          <label label={date} />
           <popover>
             <Gtk.Calendar />
           </popover>
         </menubutton>
-        <menubutton $type="end" hexpand halign={Gtk.Align.CENTER}>
-          <label label={bluetoothText}></label>
-        </menubutton>
+        </box>
       </centerbox>
     </window>
   )

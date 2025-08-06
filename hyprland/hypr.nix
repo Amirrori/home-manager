@@ -43,10 +43,17 @@ env = [
 "XDG_SESSION_DESKTOP,Hyprland"
 "QT_QPA_PLATFORM,wayland"
 "XDG_SCREENSHOTS_DIR,$HOME/screens"
-"LIBVA_DRIVER_NAME,nvidia"
 "__GLX_VENDOR_LIBRARY_NAME,nvidia"
+"NVD_BACKEND,direct"
 "AQ_NO_MODIFIERS, 1"
-"AQ_DRM_DEVICES, /dev/dri/card1"
+"MOZ_ENABLE_WAYLAND, 1"
+"GBM_BACKEND,nvidia-drm"
+"__GL_MaxFramesAllowed,1"
+"__GL_VRR_ALLOWED,0"
+"__VK_LAYER_NV_optimus,NVIDIA_only"
+"PROTON_ENABLE_NGX_UPDATER,1"
+"VDPAU_DRIVER,nvidia"
+"AQ_DRM_DEVICES=/dev/dri/card0"
 ];
 
 
@@ -55,7 +62,7 @@ monitor = [
 "HDMI-A-2,2560x1440@60,1920x0,1"
 ];
 exec-once = [
-"waybar"
+#"waybar"
 #"nwg-dock-hyprland -x -r -c 'rofi -show drun' -mb 5 -mt 0 -mr 5 -ml 5 -f -lp start -a start -i 36 -ico ~/.config/nwg-dock-hyprland/icon.svg"
 "kanshi"
 "swww-daemon"
@@ -74,8 +81,9 @@ allow_tearing = false;
 layout = "dwindle";
 };
 
+# changed rounding to 0 from 10
 decoration = {
-rounding = 10;
+rounding = 0;
 
 active_opacity = 1.0;
 inactive_opacity = 0.90;

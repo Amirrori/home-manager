@@ -11,7 +11,7 @@
       pkgs.neofetch
       pkgs.prismlauncher
       pkgs.kitty
-      pkgs.xfce.thunar 
+      pkgs.xfce.thunar
       pkgs.vesktop
       pkgs.hyprpaper
       pkgs.tutanota-desktop
@@ -38,6 +38,10 @@
       pkgs.kdePackages.okular
       pkgs.mullvad-vpn
       pkgs.tutanota-desktop
+      pkgs.nvtopPackages.v3d
+      pkgs.intel-gpu-tools
+      pkgs.qbittorrent
+      pkgs.duckstation
   ];
 nixpkgs.config.allowUnfree = true;
 }

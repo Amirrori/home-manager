@@ -7,6 +7,9 @@
         enableCompletion = true;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
+	shellAliases = {
+    		update = "sudo nixos-rebuild switch --flake /home/shrewd/.config/nixos#pluto --impure";
+  	};
         # Set history size
         history.size = 5000;
         # Enable omz and add plugins/themes
