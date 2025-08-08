@@ -1,12 +1,23 @@
 // @ts-nocheck
 import app from "ags/gtk4/app"
-import { Astal, Gtk, Gdk } from "ags/gtk4"
+import { Astal, Gtk, Gdk} from "ags/gtk4"
 import { createPoll } from "ags/time"
+import Battery from "gi://AstalBattery"
+import { createState, createBinding } from "ags"
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const date = createPoll("", 60000, "date '+%d-%m-%Y'")
   const time = createPoll("", 1000, "date '+%H:%M:%S'") 
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
+  const battery = Battery.get_default()
+  let batteryPercentage = battery.percentage * 100
+  const [value, setValue] = createState(batteryPercentage.toFixed(2))
+  battery.connect("notify::percentage", () => {
+      let batteryPercentage = battery.percentage * 100
+      setValue(batteryPercentage.toFixed(2))
+      print("battery percentage: ", value)
+    })
+    const label = value((num) => num.toString() + "%")
   return (
     <window
       visible
@@ -27,6 +38,9 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
           <popover>
             <Gtk.Calendar />
           </popover>
+        </menubutton>
+        <menubutton>
+          <label label={label} />
         </menubutton>
         </box>
       </centerbox>
