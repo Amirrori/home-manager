@@ -43,16 +43,16 @@ env = [
 "XDG_SESSION_DESKTOP,Hyprland"
 "QT_QPA_PLATFORM,wayland"
 "XDG_SCREENSHOTS_DIR,$HOME/screens"
-"__GLX_VENDOR_LIBRARY_NAME,nvidia"
-"NVD_BACKEND,direct"
+#"__GLX_VENDOR_LIBRARY_NAME,nvidia"
+#"NVD_BACKEND,direct"
 "AQ_NO_MODIFIERS, 1"
 "MOZ_ENABLE_WAYLAND, 1"
-"GBM_BACKEND,nvidia-drm"
+#"GBM_BACKEND,nvidia-drm"
 "__GL_MaxFramesAllowed,1"
 "__GL_VRR_ALLOWED,0"
-"__VK_LAYER_NV_optimus,NVIDIA_only"
+#"__VK_LAYER_NV_optimus,NVIDIA_only"
 "PROTON_ENABLE_NGX_UPDATER,1"
-"VDPAU_DRIVER,nvidia"
+#"VDPAU_DRIVER,nvidia"
 "AQ_DRM_DEVICES=/dev/dri/card0"
 ];
 
@@ -62,7 +62,7 @@ monitor = [
 "HDMI-A-2,2560x1440@60,1920x0,1"
 ];
 exec-once = [
-#"waybar"
+"waybar"
 #"nwg-dock-hyprland -x -r -c 'rofi -show drun' -mb 5 -mt 0 -mr 5 -ml 5 -f -lp start -a start -i 36 -ico ~/.config/nwg-dock-hyprland/icon.svg"
 "kanshi"
 "swww-daemon"
@@ -109,12 +109,12 @@ natural_scroll = true;
 follow_mouse = 2;
 };
 
-gestures = {
-workspace_swipe = true;
-workspace_swipe_invert = true;
-workspace_swipe_create_new	= false;
-workspace_swipe_forever	= true;
-};
+#gestures = {
+#workspace_swipe = true;
+#workspace_swipe_invert = true;
+#workspace_swipe_create_new	= false;
+#workspace_swipe_forever	= true;
+#};
 
 dwindle = {
 pseudotile = true;

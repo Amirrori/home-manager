@@ -6,7 +6,7 @@
   home.packages = with pkgs; [
     jetbrains-mono
     noto-fonts
-    noto-fonts-emoji
+    noto-fonts-color-emoji
     fira-code
     nerd-fonts.jetbrains-mono
   ];

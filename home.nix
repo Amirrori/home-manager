@@ -12,7 +12,7 @@
 		./waybar
 		./dock
 		./zsh.nix
-		./ags.nix
+		#./ags.nix
 		./rofi.nix
 		./fonts.nix
 		./kitty.nix
@@ -20,7 +20,7 @@
 	];
 
 	# Home-manager version
-	home.stateVersion = "25.05";
+	home.stateVersion = "25.11";
 	# Let Home Manager install and manage itself.
 	programs.home-manager.enable = true;
 	services.udiskie = {

@@ -8,7 +8,7 @@
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
 	shellAliases = {
-    		update = "sudo nixos-rebuild switch --flake /home/shrewd/.config/nixos#pluto --impure";
+    		systemupdate = "sudo nixos-rebuild switch --flake /home/shrewd/nixosconf#pluto --impure";
   	};
         # Set history size
         history.size = 5000;
