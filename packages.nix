@@ -3,6 +3,7 @@
 {
   # Specify what packages we want
   home.packages = [
+      pkgs.upower
       pkgs.fzf
       pkgs.rofi-power-menu
       pkgs.nautilus
@@ -24,7 +25,7 @@
       pkgs.slurp
       pkgs.xdg-user-dirs
       pkgs.wl-clipboard
-      pkgs.vscode
+#      pkgs.vscode
       pkgs.kdePackages.okular
       pkgs.mullvad-vpn
       pkgs.qbittorrent

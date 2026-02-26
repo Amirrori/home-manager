@@ -15,7 +15,7 @@
         # Enable omz and add plugins/themes
         oh-my-zsh = {
             enable = true;
-            plugins = [ "git sudo" ];
+            plugins = [ "git sudo command-not-found vi-mode" ];
             custom = "$HOME/.oh-my-zsh/custom/";
             theme = "powerlevel10k/powerlevel10k";
         };

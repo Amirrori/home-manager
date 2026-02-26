@@ -13,8 +13,8 @@
 
     # additional packages to add to gjs's runtime
     extraPackages = with pkgs; [
-#      gtksourceview
-#      webkitgtk
+      gtksourceview
+      webkitgtk_6_0
       accountsservice
       inputs.ags.packages.${pkgs.system}.hyprland
       inputs.ags.packages.${pkgs.system}.mpris

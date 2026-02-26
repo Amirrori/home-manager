@@ -11,9 +11,9 @@ home.packages = with pkgs.unstable;
 ];
 
 
+programs.hyprlock.enable = true;
 programs.mpv = {
   enable = true;
-
 
 
 config = {
@@ -63,6 +63,8 @@ monitor = [
 ];
 exec-once = [
 "waybar"
+"dunst &"
+"udiskie &"
 #"nwg-dock-hyprland -x -r -c 'rofi -show drun' -mb 5 -mt 0 -mr 5 -ml 5 -f -lp start -a start -i 36 -ico ~/.config/nwg-dock-hyprland/icon.svg"
 "kanshi"
 "swww-daemon"
@@ -206,6 +208,9 @@ bind = [
 "CONTROLALT SHIFT, 8, movetoworkspacesilent, 8"
 "CONTROLALT SHIFT, 9, movetoworkspacesilent, 9"
 "CONTROLALT SHIFT, 0, movetoworkspacesilent, 10"
+
+# locking session
+"SUPER, L, exec, hyprlock"
 ];
 
 
