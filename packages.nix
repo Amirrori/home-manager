@@ -2,33 +2,39 @@
 
 {
   # Specify what packages we want
-  home.packages = [
-      pkgs.upower
-      pkgs.fzf
-      pkgs.rofi-power-menu
-      pkgs.nautilus
-      pkgs.firefox
-      pkgs.kitty
-      pkgs.xfce.thunar
-      pkgs.hyprpaper
-      pkgs.virt-manager
-      pkgs.fastfetch
-      pkgs.vlc
-      pkgs.pwvucontrol
-      pkgs.gimp
-#      pkgs.libsForQt5.kleopatra
-      pkgs.whitesur-cursors
-      pkgs.nwg-look
-      pkgs.hyprcursor
-      pkgs.bitwarden-desktop
-      pkgs.grim
-      pkgs.slurp
-      pkgs.xdg-user-dirs
-      pkgs.wl-clipboard
-#      pkgs.vscode
-      pkgs.kdePackages.okular
-      pkgs.mullvad-vpn
-      pkgs.qbittorrent
+  home.packages = with pkgs; [
+      hypridle
+      upower
+      fzf
+      rofi-power-menu
+      nautilus
+      firefox
+      kitty
+      xfce.thunar
+      hyprpaper
+      virt-manager
+      fastfetch
+      vlc
+      pwvucontrol
+      gimp
+      whitesur-cursors
+      nwg-look
+      hyprcursor
+      bitwarden-desktop
+      grim
+      slurp
+      xdg-user-dirs
+      wl-clipboard
+      vscode
+      kdePackages.okular
+      mullvad-vpn
+      qbittorrent
+      wireshark
+      nmap
+      john
+      hashcat
+      caido
+      nuclei
   ];
 nixpkgs.config.allowUnfree = true;
 }

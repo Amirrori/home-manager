@@ -11,6 +11,7 @@
 		./hyprland
 		./waybar
 		./dock
+		./programs
 		./zsh.nix
 		./ags.nix
 		./rofi.nix

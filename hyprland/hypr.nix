@@ -10,7 +10,10 @@ home.packages = with pkgs.unstable;
 	swww
 ];
 
-
+home.file."$HOME/.config/hypr/hypridle.conf".text = ''
+  timeout=300
+  locker=hyprlock
+'';
 programs.hyprlock.enable = true;
 programs.mpv = {
   enable = true;
@@ -43,16 +46,14 @@ env = [
 "XDG_SESSION_DESKTOP,Hyprland"
 "QT_QPA_PLATFORM,wayland"
 "XDG_SCREENSHOTS_DIR,$HOME/screens"
-#"__GLX_VENDOR_LIBRARY_NAME,nvidia"
-#"NVD_BACKEND,direct"
+"__GLX_VENDOR_LIBRARY_NAME,nvidia"
+"NVD_BACKEND,direct"
 "AQ_NO_MODIFIERS, 1"
 "MOZ_ENABLE_WAYLAND, 1"
-#"GBM_BACKEND,nvidia-drm"
-"__GL_MaxFramesAllowed,1"
-"__GL_VRR_ALLOWED,0"
-#"__VK_LAYER_NV_optimus,NVIDIA_only"
+"GBM_BACKEND,nvidia-drm"
+"__VK_LAYER_NV_optimus,NVIDIA_only"
 "PROTON_ENABLE_NGX_UPDATER,1"
-#"VDPAU_DRIVER,nvidia"
+"VDPAU_DRIVER,nvidia"
 "AQ_DRM_DEVICES=/dev/dri/card0"
 ];
 
@@ -62,6 +63,7 @@ monitor = [
 "HDMI-A-2,2560x1440@60,1920x0,1"
 ];
 exec-once = [
+"hypridle"
 "waybar"
 "dunst &"
 "udiskie &"
@@ -251,3 +253,4 @@ bind = [
 
 };
 }
+
