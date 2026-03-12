@@ -4,6 +4,7 @@
   # Specify what packages we want
   home.packages = with pkgs; [
       hypridle
+      obsidian
       upower
       fzf
       rofi-power-menu
@@ -35,6 +36,9 @@
       hashcat
       caido
       nuclei
+      monero-gui
+      lua
+      mullvad-browser
   ];
 nixpkgs.config.allowUnfree = true;
 }

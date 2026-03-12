@@ -18,6 +18,9 @@
       url = "github:aylur/ags";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim = {
+	url = "github:nix-community/nixvim/nixos-25.11";
+    };
     nixcord.url = "github:FlameFlag/nixcord";
 
   spicetify-nix.url = "github:Gerg-L/spicetify-nix";
@@ -26,7 +29,7 @@
   
 
   outputs =
-    { nixpkgs, nixpkgs-unstable, home-manager, ags, nixcord,... } @ inputs: 
+    { nixpkgs, nixpkgs-unstable, home-manager, ags, nixcord, nixvim,  ... } @ inputs: 
     let
       system = "x86_64-linux";
       config.allowUnfree = true;
