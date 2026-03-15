@@ -6,7 +6,7 @@
 	enable = true;
 	settings = [
 		{
-			profile.name = "undocked";
+			profile.name = "default";
 			profile.outputs = [
 				{
 					criteria = "HDMI-A-2";

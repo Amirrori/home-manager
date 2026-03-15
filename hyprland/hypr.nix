@@ -67,7 +67,6 @@ exec-once = [
 "waybar"
 "dunst &"
 "udiskie &"
-#"nwg-dock-hyprland -x -r -c 'rofi -show drun' -mb 5 -mt 0 -mr 5 -ml 5 -f -lp start -a start -i 36 -ico ~/.config/nwg-dock-hyprland/icon.svg"
 "kanshi"
 "swww-daemon"
 "eww daemon"
@@ -155,7 +154,6 @@ bind = [
 "SUPER,       F, fullscreen"
 "SUPER,       R, exec, rofi -show drun"
 "SUPER,       E, togglefloating"
-#"SUPER, SUPER_L, exec, nwg-dock-hyprland"
 
 
 # Moving focus

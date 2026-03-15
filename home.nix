@@ -10,7 +10,6 @@
 		./packages.nix
 		./hyprland
 		./waybar
-		./dock
 		./programs
 		./zsh.nix
 		./ags.nix
