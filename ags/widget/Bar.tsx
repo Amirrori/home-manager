@@ -29,11 +29,17 @@ function Time() {
 
 
 function HyprWorkspaces() {
-
+// add an event listener to check if a monitor is added or not
     const hyprland = Hyprland.get_default()
     
-    const workspaces = hyprland.get_workspaces();
+    const monitorsList = [];
+    const monitors = app.get_monitors(); 
+    console.log(monitors); 
 
+    const monitor = hyprland.get_monitor(0)
+    print(monitor.get_id())
+
+    const workspaces = hyprland.get_workspaces();
     const workspacesList = []
     workspaces.forEach((workspace) => {
         workspacesList.push(workspace.name);
@@ -41,7 +47,7 @@ function HyprWorkspaces() {
 
     workspacesList.sort((a, b) => a - b);
     print("sorted workspaces", workspacesList)
-
+    
         return (
             <box halign={Gtk.Align.Start} $type="start">
                 {workspacesList.map((wksp) => (
@@ -57,7 +63,6 @@ function HyprWorkspaces() {
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
-  // Battery percentage logic
   return (
     <window
       visible
