@@ -5,11 +5,6 @@ import { createPoll } from "ags/time"
 import { createState, createBinding } from "ags"
 import Hyprland from "gi://AstalHyprland"
 
-const hyprland = Hyprland.get_default()
-
-for (const client of hyprland.get_clients()) {
-    print(client.title)
-}
 
 function Time() {
     // create our external function calls, one every 60000ms
@@ -33,8 +28,29 @@ function Time() {
 }
 
 
-function hyprWorkspaces() {
+function HyprWorkspaces() {
 
+    const hyprland = Hyprland.get_default()
+    
+    const workspaces = hyprland.get_workspaces();
+
+    const workspacesList = []
+    workspaces.forEach((workspace) => {
+        workspacesList.push(workspace.name);
+    });
+
+    workspacesList.sort((a, b) => a - b);
+    print("sorted workspaces", workspacesList)
+
+        return (
+            <box halign={Gtk.Align.Start} $type="start">
+                {workspacesList.map((wksp) => (
+                    <menubutton>
+                    <label label={wksp} />
+                    </menubutton>
+                ))}
+            </box>
+        )
 }
 
 
@@ -53,6 +69,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       application={app}>
       <centerbox cssName="centerbox">
         <Time/>
+        <HyprWorkspaces />
       </centerbox>
     </window>
   )
