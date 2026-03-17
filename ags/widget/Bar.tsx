@@ -4,6 +4,7 @@ import { Astal, Gtk, Gdk} from "ags/gtk4"
 import { createPoll } from "ags/time"
 import { createState, createBinding } from "ags"
 import Hyprland from "gi://AstalHyprland"
+import Battery from "gi://AstalBattery"
 
 
 function Time() {
@@ -30,14 +31,15 @@ function Time() {
 
 function HyprWorkspaces() {
 // add an event listener to check if a monitor is added or not
+// add function to the buttons created, maybe change them into actual buttons instead of menubuttons idk
     const hyprland = Hyprland.get_default()
     
-    const monitorsList = [];
-    const monitors = app.get_monitors(); 
-    console.log(monitors); 
-
-    const monitor = hyprland.get_monitor(0)
-    print(monitor.get_id())
+    // const monitorsList = [];
+    // const monitors = app.get_monitors(); 
+    // console.log(monitors); 
+    //
+    // const monitor = hyprland.get_monitor(0)
+    // print(monitor.get_id())
 
     const workspaces = hyprland.get_workspaces();
     const workspacesList = []
@@ -59,10 +61,16 @@ function HyprWorkspaces() {
         )
 }
 
+function Batteryhek() {
+    const battery = Battery.get_default()
 
+    print(battery.charging)
+    print(battery.state)
+};
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
+  Batteryhek()
   return (
     <window
       visible
