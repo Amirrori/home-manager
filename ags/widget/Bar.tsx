@@ -2,7 +2,7 @@
 import app from "ags/gtk4/app"
 import { Astal, Gtk, Gdk} from "ags/gtk4"
 import { createPoll } from "ags/time"
-import { createState, createBinding } from "ags"
+import { createState, createBinding, createComputed } from "ags"
 import Hyprland from "gi://AstalHyprland"
 import Battery from "gi://AstalBattery"
 
@@ -53,24 +53,31 @@ function HyprWorkspaces() {
         return (
             <box halign={Gtk.Align.Start} $type="start">
                 {workspacesList.map((wksp) => (
-                    <menubutton>
+                    <button>
                     <label label={wksp} />
-                    </menubutton>
+                    </button>
                 ))}
             </box>
         )
 }
-
-function Batteryhek() {
+// TODO: attempt adding an on hover functionality for time to empty and time to full depending on the state
+function BatteryFetch() {
     const battery = Battery.get_default()
+    const [status, percentage, timeToEmpty, timeToFull] = [createBinding(battery, "state"),createBinding(battery, "percentage"), createBinding(battery, "time_to_empty"), createBinding(battery, "time_to_full")];
+    const icons = ["?", "⚡", "🔋", "❌","✅", "🪫🔌" ]
+    const [perc, icon, tte] = [createComputed(() => `${Math.round(percentage() * 100)}%`), createComputed(() => `${icons[status()]}`), createComputed(() => `Time to empty:${(timeToEmpty() / 60) / 60} hours`)];
+    const BATlabel = createComputed(() => icon() + perc());
+    print(status())
+    return (
 
-    print(battery.charging)
-    print(battery.state)
-};
+        <box halign={Gtk.Align.End} $type="end">
+        <button label={BATlabel}/>
+        </box>
+    );
+}
 
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
-  Batteryhek()
   return (
     <window
       visible
@@ -83,6 +90,7 @@ export default function Bar(gdkmonitor: Gdk.Monitor) {
       <centerbox cssName="centerbox">
         <Time/>
         <HyprWorkspaces />
+        <BatteryFetch />
       </centerbox>
     </window>
   )

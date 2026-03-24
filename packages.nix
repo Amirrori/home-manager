@@ -3,6 +3,7 @@
 {
   # Specify what packages we want
   home.packages = with pkgs; [
+      localsend
       hypridle
       obsidian
       upower
