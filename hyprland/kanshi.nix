@@ -15,7 +15,7 @@
 					status = "enable";
 				}
 			];
-			profile.exec  = "swww img /home/shrewd/Pictures/Firefox_wallpaper.png";
+			profile.exec  = "awww img /home/shrewd/Pictures/Firefox_wallpaper.png";
 		}
 		];
 	};

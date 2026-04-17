@@ -68,7 +68,7 @@ exec-once = [
 "dunst &"
 "udiskie &"
 "kanshi"
-"swww-daemon"
+"awww-daemon"
 "eww daemon"
 
 ];
@@ -174,10 +174,10 @@ bind = [
 "CONTROLALT, right, workspace, e+1"
 "CONTROLALT SHIFT, right, movetoworkspace, e+1"
 
-"SUPER SHIFT, A,  swapwindow, l"
-"SUPER SHIFT, D, swapwindow, r"
-"SUPER SHIFT, W,    swapwindow, u"
-"SUPER SHIFT, S,  swapwindow, d"
+"SUPER SHIFT, H,  swapwindow, l"
+"SUPER SHIFT, L, swapwindow, r"
+"SUPER SHIFT, K,    swapwindow, u"
+"SUPER SHIFT, J,  swapwindow, d"
 
       "SUPER CTRL, A,  resizeactive, -60 0"
       "SUPER CTRL, D, resizeactive,  60 0"

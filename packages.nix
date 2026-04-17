@@ -3,8 +3,8 @@
 {
   # Specify what packages we want
   home.packages = with pkgs; [
-      localsend
       hypridle
+      shotcut
       obsidian
       upower
       fzf
@@ -40,6 +40,8 @@
       monero-gui
       lua
       mullvad-browser
+      prismlauncher
+      obs-studio
   ];
 nixpkgs.config.allowUnfree = true;
 }
