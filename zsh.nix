@@ -9,6 +9,7 @@
         syntaxHighlighting.enable = true;
 	shellAliases = {
     		systemupdate = "sudo nixos-rebuild switch --flake /home/shrewd/nixosconf#pluto --impure";
+            ff = "shutdown now";
   	};
         # Set history size
         history.size = 5000;

@@ -64,7 +64,8 @@ monitor = [
 ];
 exec-once = [
 "hypridle"
-"waybar"
+# "waybar"
+"/home/shrewd/.nix-profile/bin/ags run /home/shrewd/home-manager/ags"
 "dunst &"
 "udiskie &"
 "kanshi"
@@ -167,6 +168,7 @@ bind = [
 
 
 # Screenshot
+# "SUPER SHIFT, S, exec, sh -c 'flock -n /tmp/thinkshot.lock sh -c '\\''IMG=~/Pictures/$(date \"+%Y-%m-%d_%H-%M-%S_thinkshot.png\"); grim -g \"$(slurp)\" \"$IMG\" && wl-copy < \"$IMG\"'\\'''"
 "SUPER SHIFT, S, exec, IMG=~/Pictures/$(date '+%Y-%m-%d_%H-%M-%S_thinkshot.png') && grim -g \"$(slurp)\" $IMG && wl-copy < $IMG"
 
 "CONTROLALT, left, workspace, e-1"
