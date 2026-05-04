@@ -5,6 +5,8 @@ import Time from "./time.tsx"
 import HyprWorkspaces from "./workspaces.tsx"
 import BatteryFetch from "./battery.tsx"
 
+import Wp from "gi://AstalWp"
+
 
 import Tray from "gi://AstalTray"
 
@@ -20,6 +22,13 @@ import Tray from "gi://AstalTray"
 // };
 //
 // getTray()
+
+const wp = Wp.get_default()
+    const default_speaker = wp.audio.default_speaker
+
+print(default_speaker.volume)
+
+
 export default function Bar(gdkmonitor: Gdk.Monitor) {
   const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
   return (

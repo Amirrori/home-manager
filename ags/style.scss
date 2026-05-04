@@ -23,7 +23,6 @@ window.Bar {
     border-radius: 10px;
     margin: 8px;
   }
-
   button {
     background: $surface0;
     color: $pink;
@@ -32,6 +31,7 @@ window.Bar {
     outline: none;
     transition: background-color 250ms ease-in-out, border-radius 250ms ease-in-out;
   }
+
   
   button:hover {
     background: $flamingo;
