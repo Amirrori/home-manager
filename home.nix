@@ -8,15 +8,9 @@
 	imports = [
 
 		./packages.nix
-		./hyprland
-		./waybar
 		./programs
-		./zsh.nix
-		./ags.nix
-		./rofi.nix
 		./fonts.nix
-		./kitty.nix
-		./catppuccin.nix
+        ./ags.nix
 	];
 	# Home-manager version
 	home.stateVersion = "25.11";

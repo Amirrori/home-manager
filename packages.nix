@@ -3,14 +3,13 @@
 {
   # Specify what packages we want
   home.packages = with pkgs; [
-      hypridle
-      shotcut
+      telegram-desktop
+      element-desktop
       obsidian
       upower
-      fzf
-      rofi-power-menu
-      nautilus
       firefox
+      fzf
+      nautilus
       kitty
       xfce.thunar
       hyprpaper
@@ -20,11 +19,6 @@
       pwvucontrol
       gimp
       whitesur-cursors
-      nwg-look
-      hyprcursor
-      bitwarden-desktop
-      grim
-      slurp
       xdg-user-dirs
       wl-clipboard
       vscode
@@ -39,9 +33,23 @@
       nuclei
       monero-gui
       lua
-      mullvad-browser
       prismlauncher
       obs-studio
+      element
+      vesktop
+      libcpuid
+      osu-lazer-bin
+      vim
+      zip
+      perl
+      git
+      wget
+      tmux
+      rsync
+      gcc
+      pkg-config
+      cargo
+      rustc
   ];
 nixpkgs.config.allowUnfree = true;
 }
