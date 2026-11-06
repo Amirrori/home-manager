@@ -11,7 +11,9 @@
 		./programs
 		./fonts.nix
         ./ags.nix
+        ./theme/gtk.nix
 	];
+    # home.backupCommand= "cp /home/shrewd/.gtkrc-2.0 /home/shrewd/.gtkrc-2.0-backup-$(date +%Y%m%d-%H%M%S)";
 	# Home-manager version
 	home.stateVersion = "25.11";
 	# Let Home Manager install and manage itself.

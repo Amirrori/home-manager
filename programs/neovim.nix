@@ -1,4 +1,4 @@
-{lib, inputs, ...}:
+{ lib, inputs, ... }:
 {
   imports = [
     inputs.nixvim.homeModules.nixvim
@@ -10,7 +10,10 @@
     colorschemes.catppuccin.enable = true;
 
     plugins = {
-      lsp.enable = true;
+      lsp = {
+        enable = true;
+        servers.verible.enable = true;
+      };
       cmp = {
             enable = true;
 
@@ -22,7 +25,10 @@
             ];
         };
       lualine.enable = true;
-      treesitter.enable = true;
+      treesitter = {
+        enable = true;
+
+      };
       telescope.enable = true;
       comment.enable = true;
       web-devicons.enable = true;
@@ -102,6 +108,11 @@
 
     extraConfigVim = ''
       filetype on
+      autocmd BufNewFile,BufRead *.v set filetype=verilog
+      autocmd BufNewFile,BufRead *.vh set filetype=verilog
+      autocmd BufNewFile,BufRead *.sv set filetype=systemverilog
+      autocmd BufNewFile,BufRead *.svh set filetype=systemverilog
+
 
       if exists("&smoothscroll")
         set smoothscroll

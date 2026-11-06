@@ -3,27 +3,32 @@
 {
   # Specify what packages we want
   home.packages = with pkgs; [
+      thunderbird
+      unstable.claude-code
+      netbeans
+      linphonePackages.linphone-desktop
+      heroic
       telegram-desktop
       element-desktop
       obsidian
       upower
       firefox
       fzf
+      glib
+      nicotine-plus
       nautilus
       kitty
-      xfce.thunar
       hyprpaper
       virt-manager
       fastfetch
-      vlc
+      # vlc
       pwvucontrol
       gimp
       whitesur-cursors
       xdg-user-dirs
       wl-clipboard
-      vscode
+      # vscode
       kdePackages.okular
-      mullvad-vpn
       qbittorrent
       wireshark
       nmap
@@ -38,7 +43,7 @@
       element
       vesktop
       libcpuid
-      osu-lazer-bin
+      # osu-lazer-bin
       vim
       zip
       perl
@@ -50,6 +55,12 @@
       pkg-config
       cargo
       rustc
+      gtkwave
+      libreoffice
+      moonlight-qt
   ];
 nixpkgs.config.allowUnfree = true;
+# nixpkgs.config.permittedInsecurePackages = [
+    # "electron-39.8.10"
+# ];
 }
