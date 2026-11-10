@@ -5,13 +5,9 @@
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    # add home manager, astal and ags to our inputs and specify their urls.
+    # add home manager and ags to our inputs and specify their urls.
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05/";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    astal = {
-      url = "github:aylur/astal";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {

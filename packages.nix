@@ -17,7 +17,6 @@
       glib
       nicotine-plus
       nautilus
-      kitty
       hyprpaper
       virt-manager
       fastfetch
@@ -30,7 +29,6 @@
       # vscode
       kdePackages.okular
       qbittorrent
-      wireshark
       nmap
       john
       hashcat
@@ -40,11 +38,9 @@
       lua
       prismlauncher
       obs-studio
-      element
       vesktop
       libcpuid
       # osu-lazer-bin
-      vim
       zip
       perl
       git
@@ -59,7 +55,6 @@
       libreoffice
       moonlight-qt
   ];
-nixpkgs.config.allowUnfree = true;
 # nixpkgs.config.permittedInsecurePackages = [
     # "electron-39.8.10"
 # ];

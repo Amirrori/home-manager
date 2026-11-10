@@ -5,7 +5,7 @@
     programs.zsh = {
         # Enable zsh and options
         enable = true;
-        enableCompletion = true;
+        # enableCompletion = true;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
 	shellAliases = {
@@ -16,21 +16,23 @@
         # Enable omz and add plugins/themes
         oh-my-zsh = {
             enable = true;
-            plugins = [ "git sudo command-not-found vi-mode" ];
-            custom = "$HOME/.oh-my-zsh/custom/";
-            theme = "powerlevel10k/powerlevel10k";
+            plugins = [ "git" "sudo" "vi-mode" ];
+            # theme = "powerlevel10k/powerlevel10k";
         };
-        # Zplug plugin manager
-        zplug = {
-            enable = true;
-            plugins = [
-                { name = "zsh-users/zsh-autosuggestions"; } # Simple plugin installation
-                { name = "Aloxaf/fzf-tab";}
-            ];
-        };
+        plugins = [
+            { name = "powerlevel10k"; src = pkgs.zsh-powerlevel10k; file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme"; }
+        ];
+        # # Zplug plugin manager
+        # zplug = {
+        #     enable = true;
+        #     plugins = [
+        #         { name = "zsh-users/zsh-autosuggestions"; } # Simple plugin installation
+        #         { name = "Aloxaf/fzf-tab";}
+        #     ];
+        # };
         # Add ~/.p10k.zsh
         initContent = ''
-
+        source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
         source ~/.p10k.zsh
 
         ''; 
