@@ -3,16 +3,15 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    # add home manager, astal and ags to our inputs and specify their urls.
+    # add home manager and ags to our inputs and specify their urls.
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05/";
+      url = "github:nix-community/home-manager/release-26.05/";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    astal = {
-      url = "github:aylur/astal";
-      inputs.nixpkgs.follows = "nixpkgs";
+    nixvim = {
+	    url = "github:nix-community/nixvim/nixos-26.05";
     };
     ags = {
       url = "github:aylur/ags";
@@ -23,10 +22,9 @@
   
 
   outputs =
-    { nixpkgs, nixpkgs-unstable, home-manager, ags,... } @ inputs: 
+    { nixpkgs, nixpkgs-unstable, home-manager, ags, nixvim,  ... } @ inputs: 
     let
       system = "x86_64-linux";
-      config.allowUnfree = true;
       	
       	overlay-unstable = final: prev: {
         unstable = import nixpkgs-unstable {
@@ -37,7 +35,13 @@
     in
     {
       homeConfigurations."shrewd" = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs { inherit system; };
+        pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            config.permittedInsecurePackages = [
+                "mbedtls-3.6.1-unstable-2025-08-11"
+            ];
+        };
         extraSpecialArgs = { inherit inputs; };
 				
         # Specify your home configuration modules here, for example,

@@ -1,10 +1,7 @@
 {
-  imports = [
-    #/binds.nix
-    #./hypridle.nix
-    #./hyprlock.nix
-    #./hyprpaper.nix
+    imports = [
     ./hypr.nix
     ./kanshi.nix
-  ];
+    ./session.nix
+    ];
 }

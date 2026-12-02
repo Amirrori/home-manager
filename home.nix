@@ -8,19 +8,17 @@
 	imports = [
 
 		./packages.nix
-		./hyprland
-		./waybar
-		./dock
-		./zsh.nix
-		./ags.nix
-		./rofi.nix
+		./programs
 		./fonts.nix
-		./kitty.nix
-		./catppuccin.nix
-	];
+        ./ags.nix
+        ./theme/gtk.nix
+        ./hyprland/default.nix
+        ./rofi.nix
 
+	];
+    # home.backupCommand= "cp /home/shrewd/.gtkrc-2.0 /home/shrewd/.gtkrc-2.0-backup-$(date +%Y%m%d-%H%M%S)";
 	# Home-manager version
-	home.stateVersion = "25.05";
+	home.stateVersion = "25.11";
 	# Let Home Manager install and manage itself.
 	programs.home-manager.enable = true;
 }

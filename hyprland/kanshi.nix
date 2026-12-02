@@ -6,18 +6,31 @@
 	enable = true;
 	settings = [
 		{
-			profile.name = "undocked";
+			profile.name = "laptop";
 			profile.outputs = [
 				{
-					criteria = "HDMI-A-2";
-					mode = "1920x1080@60Hz";
+					criteria = "eDP-1";
+					mode = "1920x1200@60Hz";
 					scale = 1.0;
 					status = "enable";
 				}
 			];
-			profile.exec  = "swww img /home/shrewd/background.png";
 		}
-		];
+        {
+            profile.name = "docked";
+            profile.outputs = [
+                {
+                    criteria = "eDP-1"; 
+                    position = "1920,0";
+                    status = "enable";
+                }
+                {
+                    criteria = "*";
+                    position = "0,0";
+                    status = "enable";
+                }
+            ];
+        }
+	];
 	};
-
 }

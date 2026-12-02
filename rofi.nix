@@ -132,6 +132,7 @@ in
 
     element selected.normal {
         background-image:        @selected-normal-background;
+        background-color:        @selected-normal-background;
         text-color:              @background;
         padding:                 2.5% 0% 2.5% 0%;
     }
@@ -142,9 +143,9 @@ in
 
     scrollbar {
         handle-width:            5px;
-        handle-color:            @selected;
+        handle-color:            @selected-normal-background;
         border-radius:           0px;
-        background-color:        @background-alt;
+        background-color:        @background;
     }
 
     element-text {
@@ -155,12 +156,9 @@ in
     }
   '';
 
-  programs.rofi = {
-    enable = true;
-    package = pkgs.rofi-wayland;
-  };
-
   home.packages = with pkgs; [
+    rofi
     rofi-power-menu
   ];
 }
+
