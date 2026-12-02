@@ -12,6 +12,9 @@
 		./fonts.nix
         ./ags.nix
         ./theme/gtk.nix
+        ./hyprland/default.nix
+        ./rofi.nix
+
 	];
     # home.backupCommand= "cp /home/shrewd/.gtkrc-2.0 /home/shrewd/.gtkrc-2.0-backup-$(date +%Y%m%d-%H%M%S)";
 	# Home-manager version

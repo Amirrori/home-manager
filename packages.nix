@@ -4,7 +4,6 @@
   # Specify what packages we want
   home.packages = with pkgs; [
       thunderbird
-      unstable.claude-code
       netbeans
       linphonePackages.linphone-desktop
       heroic
@@ -54,6 +53,14 @@
       gtkwave
       libreoffice
       moonlight-qt
+      bitwarden-desktop
+      nextcloud-client
+      # rofi
+      # rofi-power-menu
+      grim
+      slurp
+      hyprcursor
+      xcur2png
   ];
 # nixpkgs.config.permittedInsecurePackages = [
     # "electron-39.8.10"

@@ -38,6 +38,9 @@
         pkgs = import nixpkgs {
             inherit system;
             config.allowUnfree = true;
+            config.permittedInsecurePackages = [
+                "mbedtls-3.6.1-unstable-2025-08-11"
+            ];
         };
         extraSpecialArgs = { inherit inputs; };
 				

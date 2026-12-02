@@ -9,7 +9,8 @@
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
 	shellAliases = {
-    		systemupdate = "sudo nixos-rebuild switch --flake /home/shrewd/nixosconf#pluto --override-input local path:/home/shrewd/nixosconf/local";
+    		update-hyprland = "sudo nixos-rebuild switch --flake /home/shrewd/nixosconf#pluto --override-input local path:/home/shrewd/nixosconf/local";
+            update-kde = "sudo nixos-rebuild switch --flake /home/shrewd/nixosconf#pluto-kde --override-input local path:/home/shrewd/nixosconf/local";
   	};
         # Set history size
         history.size = 5000;
